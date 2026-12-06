@@ -36,9 +36,9 @@ mini = {
 -- virtual screen) mirrors it. HEADLESS-VNC
 -- keeps mode "preferred": a fixed mode would snap it back on every `hyprctl reload`, and
 -- scale must be pinned (auto picks 2 for a headless 1920x1080).
-hl.monitor({ output = "HEADLESS-VNC", mode = "preferred", position = "auto", scale = 1 })
-hl.monitor({ output = "Virtual-1", mode = "preferred", position = "auto", scale = 1, mirror = "HEADLESS-VNC" })
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+hl.monitor({ output = "DP-2", mode = "preferred", position = "1920x0", scale = 1 })
+hl.monitor({ output = "HDMI-A-2", mode = "preferred", position = "auto", scale = 1, mirror = "HEADLESS-VNC" })
+-- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- ── Environment ──────────────────────────────────────────────────────────────
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice") -- HyDE's cursor (AUR: bibata-cursor-theme-bin)
@@ -55,7 +55,7 @@ hl.env("XDG_CONFIG_DIRS", home .. "/.config/kdedefaults:/etc/xdg")
 hl.on("hyprland.start", function()
 	hl.exec_cmd(
 		"dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP && systemctl --user start hyprpolkitagent xdg-desktop-portal-hyprland"
-	)
+	) 
 	-- In order: VNC (wayvnc reads ~/.config/wayvnc/config). With no real monitor (a *-Virtual-*
 	-- DRM connector: a VM's QEMU screen or vkms on a box without a GPU; or a GPU with nothing
 	-- plugged in) it gets a headless output (+ reload, so Virtual-1's mirror rule finds it) that
@@ -124,9 +124,6 @@ hl.config({
 		sensitivity = 0,
 		touchpad = { natural_scroll = false },
 	},
-	-- Software cursor (1 = never use the GPU's cursor plane): on libreworld's R7 360 the hardware
-	-- cursor stayed invisible on the monitor, while the same cursor drawn into the frame shows.
-	cursor = { no_hardware_cursors = 1 },
 })
 
 -- HyDE theme animation set (same curves the dots layer ports from animations/theme.conf)
