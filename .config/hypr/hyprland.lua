@@ -46,9 +46,10 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct") -- Qt style/icons/fonts + Catppuccin palette (~/.config/qt6ct)
--- KDE defaults (dolphinrc, kdeglobals) live in ~/.config/kdedefaults: read as defaults, so
--- Dolphin's own saves land in ~/.config/dolphinrc instead of the dotfiles repo
-hl.env("XDG_CONFIG_DIRS", home .. "/.config/kdedefaults:/etc/xdg")
+-- KDE defaults (dolphinrc, kdeglobals) live in ~/.config/hypr/kdedefaults: read as defaults, so
+-- Dolphin's own saves land in ~/.config/dolphinrc instead of the dotfiles repo. Not
+-- ~/.config/kdedefaults: KDE Plasma reads that one too and writes its global theme into it.
+hl.env("XDG_CONFIG_DIRS", home .. "/.config/hypr/kdedefaults:/etc/xdg")
 
 -- ── Autostart ────────────────────────────────────────────────────────────────
 -- Only on session start; everything top-level below re-runs on `hyprctl reload`.

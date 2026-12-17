@@ -44,7 +44,7 @@ Contents:
 | `.config/gtk-3.0/gtk.css`, `.config/gtk-4.0/gtk.css` | GTK colours (Catppuccin) over `adw-gtk3-dark` / libadwaita |
 | `.config/gtk-3.0/settings.ini` | the GTK3 theme, icons, font and cursor of the `hyprland.lua` gsettings, for GTK3 apps that don't read gsettings (XWayland, AppImages) |
 | `.config/qt6ct/` | Qt look (HyDE's settings, Fusion instead of Kvantum): Catppuccin palette, Papirus, Cantarell, single-click |
-| `.config/kdedefaults/` | HyDE's `dolphinrc` + `kdeglobals` as *defaults* (see below) |
+| `.config/hypr/kdedefaults/` | HyDE's `dolphinrc` + `kdeglobals` as *defaults* for this session (see below) |
 | `.local/share/color-schemes/CatppuccinMocha.colors` | KDE colour scheme for Dolphin |
 | `.local/share/kio/servicemenus/set-wallpaper.desktop` | Dolphin right-click on an image → Set as wallpaper |
 
@@ -71,10 +71,11 @@ No menubar, statusbar or selection toggles, an icon-only 16 px toolbar, previews
 kitty as "Open Terminal Here", and Papirus icons. Catppuccin colours come from qt6ct's palette for
 Qt apps, plus a KDE colour scheme (`CatppuccinMocha.colors`) that `kdeglobals` selects, since KDE apps
 ignore qt6ct's palette and fall back to light Breeze without one.
-`dolphinrc` and `kdeglobals` sit in `~/.config/kdedefaults`, which `hyprland.lua` puts on
+`dolphinrc` and `kdeglobals` sit in `~/.config/hypr/kdedefaults`, which `hyprland.lua` puts on
 `XDG_CONFIG_DIRS`. KDE reads them as defaults and writes its own state (window size, view
 choices) to `~/.config/dolphinrc`, outside the repo. A setting changed in Dolphin's UI overrides
-the default there.
+the default there. The folder isn't `~/.config/kdedefaults` because that one is KDE Plasma's (see
+Caveats).
 
 ## Starting
 
@@ -187,3 +188,17 @@ AUR: `bibata-cursor-theme-bin` (Bibata-Modern-Ice, HyDE's cursor; set in `hyprla
 - hyprlock's greeting line reads `~/.config/fish/greet.txt`, which a weather cronjob fills on the
   other hosts. It isn't there on these boxes, so that line stays empty.
 - hyprlock unlocks on `SIGUSR1`, but only after a few seconds.
+- Next to KDE Plasma on the same box, the two sessions share `~/.config` and `gsettings`:
+  - Plasma puts `~/.config/kdedefaults` on its own `XDG_CONFIG_DIRS` and writes the global
+    theme's defaults there whenever the theme changes. So this repo's KDE defaults live in
+    `~/.config/hypr/kdedefaults`: in the Plasma folder, Plasma reads them as its own (Catppuccin,
+    wallet off), and applying a global theme overwrites `kdeglobals` there.
+  - GTK: `gsettings` (set at every Hyprland start) and the `gtk-3.0`/`gtk-4.0` files reach GTK
+    apps in both sessions, so they look the same in Plasma. If `kde-gtk-config` is installed, its
+    "GNOME/GTK Settings Synchronization Service" rewrites `gsettings`, `settings.ini` and both
+    `gtk.css` files at every Plasma login (through the stow links, into this repo). Turn it off
+    in System Settings → Background Services to keep these files.
+- After pulling the move to `hypr/kdedefaults` (2026-12-17), re-stow, then delete this repo's old
+  `~/.config/kdedefaults/dolphinrc` (link or copy) and `kdeglobals` only if it's still a link
+  into this repo (stow never unlinks files that left the package). Leave the other files there:
+  they're Plasma's. Log out of Hyprland and back in so the new `XDG_CONFIG_DIRS` applies.
