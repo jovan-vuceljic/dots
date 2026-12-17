@@ -42,6 +42,7 @@ Contents:
 | `.config/kitty/kitty.conf`, `theme.conf` | terminal; `theme.conf` = HyDE's Catppuccin Mocha kitty colours |
 | `.config/wayvnc/config` | VNC on 127.0.0.1:5900 |
 | `.config/gtk-3.0/gtk.css`, `.config/gtk-4.0/gtk.css` | GTK colours (Catppuccin) over `adw-gtk3-dark` / libadwaita |
+| `.config/gtk-3.0/settings.ini` | the GTK3 theme, icons, font and cursor of the `hyprland.lua` gsettings, for GTK3 apps that don't read gsettings (XWayland, AppImages) |
 | `.config/qt6ct/` | Qt look (HyDE's settings, Fusion instead of Kvantum): Catppuccin palette, Papirus, Cantarell, single-click |
 | `.config/kdedefaults/` | HyDE's `dolphinrc` + `kdeglobals` as *defaults* (see below) |
 | `.local/share/color-schemes/CatppuccinMocha.colors` | KDE colour scheme for Dolphin |
