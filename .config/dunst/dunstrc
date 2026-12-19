@@ -67,3 +67,10 @@
     appname = osd
     history_ignore = yes
     timeout = 1500ms
+
+# kitty's desktop notifications = agent alerts (tuios on vibetuis sends OSC 9 over ssh; it
+# plays its own chime only where its client has a sound device). Chime here instead of
+# enabling kitty's audible bell, which would also ring on every shell backspace beep.
+[kitty_alert]
+    appname = kitty
+    script = ~/.config/dunst/chime.sh
