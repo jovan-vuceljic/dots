@@ -142,6 +142,7 @@ Without a GPU the CPU draws everything (Mesa's software renderer), so it's slow.
 | Super+E | dolphin |
 | Super+B | librewolf |
 | Super+C | nvim in kitty |
+| Super+K | KeePassXC |
 | Super+A / Super+Tab / Super+Shift+E | rofi apps / windows / files |
 | Super+V / Super+Shift+V | clipboard history / delete entry |
 | Super+Q, Alt+F4 | close |
